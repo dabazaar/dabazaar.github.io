@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
-  <meta name="theme-color" content="#101615">
+  <meta name="theme-color" content="#0b131d">
   <meta name="description" content="大巴扎助手是一款大巴扎战绩记录与分享工具，自动同步游戏战绩到微信小程序。免费下载 macOS Apple 芯片、Windows x64 与 Android 版本。">
   <meta name="keywords" content="大巴扎,大巴扎战绩,战绩记录,战绩分享,大巴扎插件,大巴扎安卓版,微信小程序,大巴扎助手,BazzarHelper,The Bazaar">
   <meta name="robots" content="index,follow,max-image-preview:large">
@@ -65,26 +65,28 @@
   </script>
   <style>
     :root {
-      color: #e8ebe5;
-      background: #101615;
+      color: #f5f1e6;
+      background: #0b131d;
       font-family: "Segoe UI", "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
       font-synthesis: none;
-      --bg: #101615;
-      --panel: #151e1a;
-      --panel-hover: #17201d;
-      --line: #34423e;
-      --line-soft: #29352f;
-      --gold: #d5b56d;
-      --gold-light: #f2d98c;
-      --text: #e8ebe5;
-      --muted: #aab6ae;
-      --quiet: #829188;
-      --green: #70be88;
+      --bg: #0b131d;
+      --bg-deep: #070d15;
+      --panel: #111d2b;
+      --panel-hover: #162536;
+      --line: rgba(156, 184, 214, .18);
+      --line-soft: rgba(156, 184, 214, .11);
+      --gold: #e2b85f;
+      --gold-light: #f6dc9b;
+      --gold-soft: rgba(226, 184, 95, .16);
+      --text: #f5f1e6;
+      --muted: #b8c4d2;
+      --quiet: #8395a8;
+      --green: #69c58f;
     }
 
     * { box-sizing: border-box; }
-    html { min-width: 320px; background: var(--bg); }
-    body { margin: 0; min-height: 100vh; background: var(--bg); color: var(--text); }
+    html { min-width: 320px; background: var(--bg); scroll-behavior: smooth; }
+    body { margin: 0; min-height: 100vh; overflow-x: clip; background: var(--bg); color: var(--text); }
     button, a { font: inherit; }
     a { color: inherit; }
 
@@ -93,102 +95,398 @@
       inset: 0;
       z-index: -1;
       background:
-        radial-gradient(circle at 72% 8%, rgba(213, 181, 109, .08), transparent 32rem),
-        linear-gradient(rgba(112, 190, 136, .025) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(112, 190, 136, .025) 1px, transparent 1px);
-      background-size: auto, 48px 48px, 48px 48px;
+        radial-gradient(ellipse 52rem 36rem at 74% 16%, rgba(226, 184, 95, .11), transparent 64%),
+        radial-gradient(ellipse 46rem 34rem at 22% 8%, rgba(44, 92, 152, .16), transparent 68%),
+        linear-gradient(rgba(156, 184, 214, .03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(156, 184, 214, .03) 1px, transparent 1px);
+      background-size: auto, auto, 48px 48px, 48px 48px;
       content: "";
       pointer-events: none;
     }
 
-    main { width: min(1080px, calc(100% - 48px)); margin: 0 auto; padding: 38px 0 56px; }
-    header { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-bottom: 22px; border-bottom: 1px solid var(--line); }
+    main { width: min(1140px, calc(100% - 48px)); margin: 0 auto; padding: 28px 0 56px; }
+    header { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-bottom: 18px; border-bottom: 1px solid var(--line); }
     .brand { display: flex; align-items: center; gap: 13px; }
-    .brand-mark { display: block; width: 38px; height: 38px; overflow: hidden; border: 1px solid #59685f; border-radius: 9px; background: #151e1a; box-shadow: inset 0 0 18px rgba(213, 181, 109, .06); }
+    .brand-mark { display: block; width: 38px; height: 38px; overflow: hidden; border: 1px solid rgba(226, 184, 95, .36); border-radius: 9px; background: #111d2b; box-shadow: 0 6px 18px rgba(4, 8, 14, .42), inset 0 0 18px rgba(226, 184, 95, .08); }
     .brand-mark img { display: block; width: 100%; height: 100%; object-fit: cover; }
     .eyebrow { margin: 0 0 3px; color: var(--gold); font-size: 11px; font-weight: 700; letter-spacing: 1.7px; text-transform: uppercase; }
     .brand-name { margin: 0; font-size: 17px; font-weight: 650; letter-spacing: .2px; }
-    .header-meta { display: flex; align-items: center; gap: 22px; }
+    .header-meta { display: flex; align-items: center; gap: 18px; }
     .version { flex: none; color: var(--muted); font-size: 12px; letter-spacing: .4px; white-space: nowrap; }
-    .version::before { display: inline-block; width: 7px; height: 7px; margin-right: 8px; border-radius: 50%; background: var(--green); content: ""; box-shadow: 0 0 12px rgba(112, 190, 136, .45); }
-    .github-link { display: grid; width: 30px; height: 30px; place-items: center; border: 1px solid var(--line); border-radius: 6px; color: var(--muted); transition: 150ms ease; }
-    .github-link:hover { border-color: var(--gold); color: var(--gold-light); }
+    .version::before { display: inline-block; width: 7px; height: 7px; margin-right: 8px; border-radius: 50%; background: var(--green); content: ""; box-shadow: 0 0 12px rgba(105, 197, 143, .55); }
+    .github-link { display: grid; width: 32px; height: 32px; place-items: center; border: 1px solid var(--line); border-radius: 7px; background: rgba(17, 29, 43, .65); color: var(--muted); transition: 150ms ease; }
+    .github-link:hover { border-color: var(--gold); color: var(--gold-light); background: rgba(226, 184, 95, .08); }
     .github-link svg { width: 17px; height: 17px; fill: currentColor; }
 
-    .hero { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(270px, .85fr); gap: 72px; align-items: start; padding: 32px 4% 28px; }
-    .kicker { margin: 0 0 14px; color: var(--gold); font-size: 12px; font-weight: 700; letter-spacing: 1.8px; }
-    h1 { max-width: 650px; margin: 0; font-size: clamp(40px, 5vw, 64px); font-weight: 650; line-height: 1.06; letter-spacing: -2.4px; }
+    .hero {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+      grid-template-areas:
+        "copy stage"
+        "intro stage"
+        "mini stage";
+      column-gap: 44px;
+      row-gap: 18px;
+      align-items: center;
+      padding: 32px 0 38px;
+    }
+    .hero-copy { grid-area: copy; min-width: 0; align-self: end; }
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin: 0 0 14px;
+      padding: 5px 12px;
+      border: 1px solid rgba(226, 184, 95, .28);
+      border-radius: 999px;
+      background: rgba(226, 184, 95, .08);
+      color: var(--gold-light);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+    }
+    .kicker::before {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 10px rgba(226, 184, 95, .8);
+      content: "";
+    }
+    h1 {
+      max-width: 540px;
+      margin: 0;
+      color: var(--text);
+      font-size: clamp(34px, 4.1vw, 52px);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -1.6px;
+    }
     .title-line { display: block; white-space: nowrap; }
-    .product-intro { max-width: 520px; margin-top: 28px; }
-    .product-intro-item { padding-left: 15px; border-left: 1px solid var(--line); }
-    .product-intro-item + .product-intro-item { margin-top: 14px; }
-    .product-intro-title { margin: 0 0 6px; color: var(--gold); font-size: 13px; font-weight: 650; }
-    .product-intro-copy { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.75; }
-    .hero-side { align-self: stretch; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; gap: 22px; padding-left: 42px; border-left: 1px solid var(--line); }
-    .mini-program-title { margin: 0; color: var(--gold); font-size: 13px; font-weight: 650; }
-    .mini-program-copy { max-width: 330px; margin: 7px 0 0; color: var(--muted); font-size: 13px; line-height: 1.75; }
-    .mini-program-entry { width: min(330px, 100%); }
-    .mini-program-hint { margin: 0 0 11px; color: var(--gold); font-size: 12px; font-weight: 650; letter-spacing: .6px; }
-    .mini-program-badge { width: min(330px, 100%); }
-    .mini-program-badge img { display: block; width: 100%; border-radius: 7px; box-shadow: 0 12px 28px rgba(5, 8, 7, .25); }
-    .hero-meta { margin-top: 20px; }
-    .meta-label { margin: 0 0 9px; color: var(--quiet); font-size: 11px; letter-spacing: 1.4px; }
-    .meta-value { margin: 0; font-size: 20px; font-weight: 600; }
-    .meta-note { margin: 9px 0 0; color: var(--quiet); font-size: 12px; line-height: 1.7; }
+    .title-accent { color: var(--gold-light); }
+    .hero-lead {
+      max-width: 460px;
+      margin: 14px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.72;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-top: 22px;
+    }
+    .hero-cta {
+      display: inline-flex;
+      min-height: 46px;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 0 22px;
+      border-radius: 9px;
+      font-size: 14px;
+      font-weight: 650;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: transform 160ms ease, background 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+    }
+    .hero-cta:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 2px; }
+    .hero-cta.primary {
+      border: 1px solid var(--gold-light);
+      background: linear-gradient(180deg, #f0cc79 0%, #dda948 100%);
+      color: #131b26;
+      box-shadow: 0 10px 26px rgba(226, 184, 95, .24), inset 0 1px 0 rgba(255, 252, 240, .45);
+    }
+    .hero-cta.primary:hover {
+      transform: translateY(-1px);
+      background: linear-gradient(180deg, #f6d88e 0%, #e4b558 100%);
+      box-shadow: 0 14px 30px rgba(226, 184, 95, .32), inset 0 1px 0 rgba(255, 252, 240, .55);
+    }
+    .hero-cta.secondary {
+      border: 1px solid var(--line);
+      background: rgba(17, 29, 43, .76);
+      color: var(--text);
+    }
+    .hero-cta.secondary:hover {
+      border-color: rgba(226, 184, 95, .52);
+      background: rgba(24, 40, 58, .92);
+      color: var(--gold-light);
+    }
+    .hero-cta svg { width: 16px; height: 16px; fill: currentColor; flex: none; }
 
-    .downloads { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .product-intro {
+      grid-area: intro;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      max-width: 490px;
+      margin-top: 2px;
+    }
+    .product-intro-item {
+      padding: 12px 14px;
+      border: 1px solid var(--line-soft);
+      border-radius: 10px;
+      background: linear-gradient(180deg, rgba(19, 33, 49, .78), rgba(14, 24, 36, .62));
+    }
+    .product-intro-title { margin: 0 0 5px; color: var(--gold-light); font-size: 12.5px; font-weight: 650; }
+    .product-intro-copy { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.65; }
+
+    .hero-mini {
+      grid-area: mini;
+      align-self: start;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      max-width: 490px;
+      padding: 13px 15px;
+      border: 1px solid rgba(226, 184, 95, .2);
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(19, 33, 50, .88), rgba(13, 23, 36, .76));
+      box-shadow: 0 14px 32px rgba(4, 9, 16, .34);
+    }
+    .hero-mini-copy { min-width: 0; }
+    .mini-program-title { margin: 0; color: var(--gold-light); font-size: 13px; font-weight: 650; }
+    .mini-program-copy { margin: 4px 0 0; color: var(--muted); font-size: 12px; line-height: 1.6; }
+    .mini-program-hint { margin: 6px 0 0; color: var(--gold); font-size: 11px; font-weight: 600; letter-spacing: .4px; }
+    .mini-program-badge { flex: none; width: 176px; }
+    .mini-program-badge img { display: block; width: 100%; height: auto; border-radius: 7px; box-shadow: 0 8px 20px rgba(4, 8, 14, .34); }
+
+    .hero-stage {
+      grid-area: stage;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 0;
+      padding: 8px 0 4px;
+    }
+    .hero-showcase {
+      position: relative;
+      width: 100%;
+      max-width: 590px;
+      height: 540px;
+      isolation: isolate;
+    }
+    .hero-showcase::before {
+      position: absolute;
+      inset: 8% 10% 10%;
+      z-index: 0;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 50% 44%, rgba(226, 184, 95, .24) 0%, rgba(49, 101, 164, .18) 46%, transparent 74%);
+      filter: blur(22px);
+      content: "";
+      pointer-events: none;
+    }
+    .hero-showcase::after {
+      position: absolute;
+      left: 10%;
+      right: 10%;
+      bottom: 8px;
+      height: 44px;
+      z-index: 0;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at center, rgba(3, 7, 13, .85) 0%, transparent 72%);
+      filter: blur(10px);
+      content: "";
+      pointer-events: none;
+    }
+
+    .ui-frame {
+      position: absolute;
+      margin: 0;
+      border-radius: 18px;
+      background: #0f1c28;
+      overflow: hidden;
+      transition: transform 240ms ease, box-shadow 240ms ease, filter 240ms ease;
+    }
+    .ui-frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .ui-frame-tag {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border: 1px solid rgba(246, 220, 155, .28);
+      border-radius: 999px;
+      background: rgba(9, 17, 27, .82);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: var(--text);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .3px;
+      box-shadow: 0 4px 12px rgba(3, 7, 13, .45);
+    }
+    .ui-frame-tag::before {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--gold);
+      content: "";
+    }
+
+    .ui-frame--left {
+      top: 52px;
+      left: 1%;
+      width: 40%;
+      z-index: 1;
+      border: 1px solid rgba(156, 184, 214, .24);
+      box-shadow: 0 22px 46px rgba(3, 7, 13, .62);
+      transform: rotate(-4.5deg);
+      transform-origin: center bottom;
+      filter: brightness(.85) saturate(.95);
+    }
+    .ui-frame--right {
+      top: 68px;
+      right: 1%;
+      width: 40%;
+      z-index: 1;
+      border: 1px solid rgba(156, 184, 214, .24);
+      box-shadow: 0 22px 46px rgba(3, 7, 13, .62);
+      transform: rotate(4.5deg);
+      transform-origin: center bottom;
+      filter: brightness(.85) saturate(.95);
+    }
+    .ui-frame--right .ui-frame-tag {
+      left: auto;
+      right: 10px;
+    }
+    .ui-frame--left::after,
+    .ui-frame--right::after {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(11, 19, 29, .06) 0%, rgba(11, 19, 29, .02) 55%, rgba(11, 19, 29, .42) 100%);
+      content: "";
+      pointer-events: none;
+    }
+
+    .ui-frame--center {
+      top: 8px;
+      left: 50%;
+      width: 52%;
+      z-index: 3;
+      border: 1px solid rgba(226, 184, 95, .52);
+      border-radius: 20px;
+      box-shadow:
+        0 30px 64px rgba(2, 6, 12, .78),
+        0 0 0 1px rgba(246, 220, 155, .14),
+        0 0 38px rgba(226, 184, 95, .16);
+      transform: translateX(-50%);
+    }
+    .ui-frame--center::before {
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 1px;
+      z-index: 3;
+      background: linear-gradient(90deg, transparent, rgba(246, 220, 155, .8), transparent);
+      content: "";
+      pointer-events: none;
+    }
+
+    .hero-showcase:hover .ui-frame--left {
+      transform: translateX(-6px) rotate(-5.5deg);
+      filter: brightness(.93) saturate(1);
+    }
+    .hero-showcase:hover .ui-frame--right {
+      transform: translateX(6px) rotate(5.5deg);
+      filter: brightness(.93) saturate(1);
+    }
+    .hero-showcase:hover .ui-frame--center {
+      transform: translateX(-50%) translateY(-4px);
+    }
+
+    .downloads { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); scroll-margin-top: 24px; }
     .download-card { display: flex; flex-direction: column; min-width: 0; padding: 32px 30px 34px; }
     .download-card + .download-card { border-left: 1px solid var(--line); }
     .platform { display: flex; align-items: center; justify-content: space-between; gap: 18px; }
     .platform-title { display: flex; align-items: center; gap: 13px; }
-    .platform-icon { display: grid; width: 42px; height: 42px; place-items: center; border: 1px solid #526259; border-radius: 8px; color: #d8ded9; }
+    .platform-icon { display: grid; width: 42px; height: 42px; place-items: center; border: 1px solid rgba(156, 184, 214, .28); border-radius: 8px; background: rgba(17, 29, 43, .6); color: var(--text); }
     .platform-icon svg { width: 23px; height: 23px; fill: currentColor; }
     h2 { margin: 0; font-size: 21px; font-weight: 620; letter-spacing: -.2px; }
     .arch { margin-top: 3px; color: var(--quiet); font-size: 12px; }
     .file-size { color: var(--gold-light); font-size: 13px; font-weight: 650; white-space: nowrap; }
-    .filename { margin: 24px 0 0; overflow-wrap: anywhere; color: #cad2cc; font-family: "SFMono-Regular", Consolas, monospace; font-size: 11.5px; line-height: 1.6; }
-    .hash-row { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: center; margin-top: 11px; padding: 12px 12px 12px 14px; border: 1px solid var(--line-soft); border-radius: 5px; background: rgba(10, 15, 13, .42); }
-    .hash { min-width: 0; overflow: hidden; color: #8c9a91; font-family: "SFMono-Regular", Consolas, monospace; font-size: 11px; text-overflow: ellipsis; white-space: nowrap; }
-    .copy { padding: 4px 7px; border: 0; background: transparent; color: #9fada4; cursor: pointer; font-size: 11px; }
+    .filename { margin: 24px 0 0; overflow-wrap: anywhere; color: #d5dce4; font-family: "SFMono-Regular", Consolas, monospace; font-size: 11.5px; line-height: 1.6; }
+    .hash-row { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: center; margin-top: 11px; padding: 12px 12px 12px 14px; border: 1px solid var(--line-soft); border-radius: 5px; background: rgba(7, 13, 21, .56); }
+    .hash { min-width: 0; overflow: hidden; color: #8c9eb0; font-family: "SFMono-Regular", Consolas, monospace; font-size: 11px; text-overflow: ellipsis; white-space: nowrap; }
+    .copy { padding: 4px 7px; border: 0; background: transparent; color: #a8b7c7; cursor: pointer; font-size: 11px; }
     .copy:hover { color: var(--gold-light); }
     .card-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: auto; padding-top: 20px; }
-    .button { display: flex; min-width: 0; min-height: 44px; align-items: center; justify-content: center; padding: 8px; border: 1px solid #526259; border-radius: 5px; color: #d8ded9; font-size: 13px; font-weight: 600; text-decoration: none; white-space: nowrap; transition: 150ms ease; }
-    .button:hover { border-color: #82958a; background: var(--panel-hover); }
+    .button { display: flex; min-width: 0; min-height: 44px; align-items: center; justify-content: center; padding: 8px; border: 1px solid rgba(156, 184, 214, .28); border-radius: 6px; color: var(--text); font-size: 13px; font-weight: 600; text-decoration: none; white-space: nowrap; transition: 150ms ease; }
+    .button:hover { border-color: rgba(226, 184, 95, .52); background: var(--panel-hover); }
     .button:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 2px; }
-    .button.primary { grid-column: 1 / -1; border-color: var(--gold); background: var(--gold); color: #17201d; }
-    .button.primary:hover { border-color: #e4c77d; background: #e4c77d; }
+    .button.primary { grid-column: 1 / -1; border-color: var(--gold); background: var(--gold); color: #121a25; }
+    .button.primary:hover { border-color: var(--gold-light); background: #edd082; }
 
-    .sources { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; padding: 36px 4%; }
+    .sources { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; padding: 36px 2%; }
     .source { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 18px 0; border-bottom: 1px solid var(--line-soft); text-decoration: none; }
     .source:hover .source-title { color: var(--gold-light); }
     .source-title { display: block; font-size: 14px; font-weight: 620; transition: color 150ms ease; }
     .source-note { display: block; margin-top: 5px; color: var(--quiet); font-size: 12px; }
     .arrow { color: var(--gold); font-size: 19px; }
 
-    .notice { margin: 12px 4% 0; padding: 18px 20px; border: 1px solid #46564d; border-radius: 6px; background: var(--panel); color: #aeb9b1; font-size: 12px; line-height: 1.75; }
-    .notice strong { color: #dce3de; }
-    .acknowledgement { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin: 30px 4% 0; padding: 18px 0; border-bottom: 1px solid var(--line-soft); }
+    .notice { margin: 12px 2% 0; padding: 18px 20px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); color: var(--muted); font-size: 12px; line-height: 1.75; }
+    .notice strong { color: var(--text); }
+    .acknowledgement { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin: 30px 2% 0; padding: 18px 0; border-bottom: 1px solid var(--line-soft); }
     .acknowledgement-label { margin: 0 0 6px; color: var(--gold); font-size: 12px; font-weight: 700; letter-spacing: 1.4px; }
     .acknowledgement-copy { margin: 0; color: var(--quiet); font-size: 14px; line-height: 1.7; }
     .acknowledgement-links { display: flex; flex: none; gap: 10px; }
-    .acknowledgement-links a { padding: 7px 10px; border: 1px solid #526259; border-radius: 5px; color: #c9d4cc; font-size: 12px; text-decoration: none; }
+    .acknowledgement-links a { padding: 7px 10px; border: 1px solid var(--line); border-radius: 6px; color: var(--muted); font-size: 12px; text-decoration: none; }
     .acknowledgement-links a:hover { border-color: var(--gold); color: var(--gold-light); }
-    footer { display: flex; justify-content: space-between; gap: 24px; margin: 46px 4% 0; padding-top: 20px; border-top: 1px solid var(--line-soft); color: #708077; font-size: 11px; }
+    footer { display: flex; justify-content: space-between; gap: 24px; margin: 46px 2% 0; padding-top: 20px; border-top: 1px solid var(--line-soft); color: var(--quiet); font-size: 11px; }
 
-    @media (max-width: 1000px) {
+    @media (max-width: 1040px) {
+      .hero {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+          "copy"
+          "stage"
+          "intro"
+          "mini";
+        row-gap: 24px;
+        padding: 26px 0 34px;
+      }
+      .hero-copy,
+      .hero-lead,
+      .product-intro,
+      .hero-mini { max-width: 100%; }
+      .hero-showcase { max-width: 520px; height: 470px; margin: 0 auto; }
       .downloads { grid-template-columns: 1fr; }
       .download-card + .download-card { border-top: 1px solid var(--line); border-left: 0; }
     }
 
     @media (max-width: 760px) {
-      main { width: min(100% - 30px, 600px); padding-top: 24px; }
-      .hero { grid-template-columns: 1fr; gap: 34px; padding: 58px 4% 42px; }
-      h1 { font-size: clamp(30px, 9vw, 48px); letter-spacing: -1.8px; }
-      .product-intro { margin-top: 24px; }
-      .download-card { padding: 28px 4%; }
+      main { width: min(100% - 32px, 600px); padding-top: 18px; }
+      header { padding-bottom: 14px; }
+      .hero { row-gap: 20px; padding: 20px 0 28px; }
+      h1 { font-size: clamp(28px, 8.2vw, 40px); letter-spacing: -1.1px; }
+      .hero-lead { margin-top: 10px; font-size: 13px; line-height: 1.65; }
+      .hero-actions { margin-top: 16px; }
+      .hero-cta { flex: 1 1 auto; min-height: 44px; padding: 0 16px; font-size: 13.5px; }
+      .product-intro { grid-template-columns: 1fr; gap: 10px; margin-top: 0; }
+      .hero-stage { padding: 4px 6px 10px; }
+      .hero-showcase { max-width: 100%; height: 388px; }
+      .ui-frame { border-radius: 13px; }
+      .ui-frame--center { top: 4px; width: 56%; border-radius: 15px; }
+      .ui-frame--left { top: 40px; left: 4px; width: 39%; transform: rotate(-3.5deg); }
+      .ui-frame--right { top: 52px; right: 4px; width: 39%; transform: rotate(3.5deg); }
+      .ui-frame-tag { top: 7px; left: 7px; padding: 3px 8px; font-size: 10px; }
+      .ui-frame--right .ui-frame-tag { left: auto; right: 7px; }
+      .hero-mini { flex-direction: column; align-items: flex-start; gap: 12px; }
+      .mini-program-badge { width: min(260px, 100%); }
+      .download-card { padding: 26px 2%; }
       .sources { grid-template-columns: 1fr; gap: 0; }
-      .hero-side { justify-content: flex-start; gap: 22px; padding-left: 0; border-left: 0; }
-      .mini-program-badge { width: min(320px, 100%); }
       .acknowledgement { align-items: flex-start; flex-direction: column; gap: 14px; }
       footer { flex-direction: column; gap: 8px; }
     }
@@ -196,6 +494,8 @@
     @media (max-width: 430px) {
       .version { display: none; }
       .platform { align-items: flex-start; }
+      .hero-showcase { height: 368px; }
+      .ui-frame--center { width: 55%; }
     }
   </style>
 </head>
@@ -220,31 +520,55 @@
     <section class="hero">
       <div class="hero-copy">
         <p class="kicker">DESKTOP &amp; ANDROID</p>
-        <h1><span class="title-line">大巴扎图鉴与战绩，</span><span class="title-line">记录与分享。</span></h1>
-        <div class="product-intro" aria-label="产品介绍">
-          <section class="product-intro-item">
-            <p class="product-intro-title">桌面客户端</p>
-            <p class="product-intro-copy">自动采集本机游戏战绩，并在后台同步上传。支持 macOS Apple 芯片与 Windows 64 位系统。</p>
-          </section>
-          <section class="product-intro-item">
-            <p class="product-intro-title">安卓客户端</p>
-            <p class="product-intro-copy">在手机上启动游戏，只读采集真实对局，战斗时显示可拖动的悬浮计时，结算后同步到微信小程序。</p>
-          </section>
+        <h1><span class="title-line">大巴扎图鉴与战绩，</span><span class="title-line title-accent">记录与分享。</span></h1>
+        <p class="hero-lead">热门卡组、公开战绩与物品图鉴一站查看；自动采集本机真实对局，随时同步到微信小程序。</p>
+        <div class="hero-actions">
+          <a class="hero-cta primary" href="#downloads">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.25 3.75a.75.75 0 0 1 1.5 0v9.69l3.22-3.22a.75.75 0 1 1 1.06 1.06l-4.5 4.5a.75.75 0 0 1-1.06 0l-4.5-4.5a.75.75 0 1 1 1.06-1.06l3.22 3.22V3.75ZM4.5 19.5a.75.75 0 0 1 .75-.75h13.5a.75.75 0 0 1 0 1.5H5.25a.75.75 0 0 1-.75-.75Z"/></svg>
+            <span>立即下载客户端</span>
+          </a>
+          <a class="hero-cta secondary" href="#android">Android 版下载</a>
         </div>
       </div>
-      <div class="hero-side">
-        <div>
-          <p class="mini-program-title">小程序</p>
+
+      <div class="product-intro" aria-label="产品介绍">
+        <section class="product-intro-item">
+          <p class="product-intro-title">桌面客户端</p>
+          <p class="product-intro-copy">自动采集本机游戏战绩，后台同步上传。支持 macOS Apple 芯片与 Windows 64 位。</p>
+        </section>
+        <section class="product-intro-item">
+          <p class="product-intro-title">安卓客户端</p>
+          <p class="product-intro-copy">手机同机只读采集真实对局，支持可拖动战斗悬浮计时，结算后同步到小程序。</p>
+        </section>
+      </div>
+
+      <div class="hero-mini" aria-label="微信小程序入口">
+        <div class="hero-mini-copy">
+          <p class="mini-program-title">微信小程序</p>
           <p class="mini-program-copy">查询游戏图鉴、查看和分享历史战绩。</p>
-        </div>
-        <div class="mini-program-entry">
           <p class="mini-program-hint">支持微信 / QQ 扫码登录</p>
-          <div class="mini-program-badge"><img src="assets/bazzarhelper-wechat-mini-program.png" alt="微信扫一扫，打开大巴扎助手小程序"></div>
+        </div>
+        <div class="mini-program-badge"><img src="assets/bazzarhelper-wechat-mini-program.png" alt="微信扫一扫，打开大巴扎助手小程序"></div>
+      </div>
+
+      <div class="hero-stage" aria-label="大巴扎助手界面预览">
+        <div class="hero-showcase">
+          <figure class="ui-frame ui-frame--left">
+            <span class="ui-frame-tag">公开战绩</span>
+            <img src="assets/hero-public-runs.webp" width="580" height="895" alt="大巴扎助手公开战绩界面，展示真实对局棋盘与胜利记录">
+          </figure>
+          <figure class="ui-frame ui-frame--right">
+            <span class="ui-frame-tag">物品图鉴</span>
+            <img src="assets/hero-item-catalog.webp" width="580" height="988" alt="大巴扎助手物品图鉴界面，支持多维筛选与卡牌查询">
+          </figure>
+          <figure class="ui-frame ui-frame--center">
+            <img src="assets/hero-hot-decks.webp" width="760" height="1306" alt="大巴扎助手热门卡组界面，展示版本日报与真实卡牌搭配" fetchpriority="high">
+          </figure>
         </div>
       </div>
     </section>
 
-    <section class="downloads" aria-label="安装包下载">
+    <section class="downloads" id="downloads" aria-label="安装包下载">
       <article class="download-card">
         <div class="platform">
           <div class="platform-title">
